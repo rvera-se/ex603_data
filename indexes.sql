@@ -1,3 +1,5 @@
+-- Indexes Kept:
+
 -- Index for Report B
 -- Reasoning: Allows PostgreSQL to efficiently filter plays by date ranges, such as retrieving all plays from December 2025.
 CREATE INDEX idx_plays_played_at
