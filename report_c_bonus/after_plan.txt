@@ -1,4 +1,5 @@
 Summary:
+
 1. Node type: Index Only Scan on plays, followed by a Nested Loop join. PostgreSQL also uses Memoize to cache repeated song lookups.
 2. Index used: idx_plays_user_id_played_at on plays, and songs_pkey on songs.
 3. Estimated rows vs. actual rows:
@@ -10,6 +11,7 @@ Heap fetches	                  —	0
 4. Execution time: 0.162 ms
 
 Output:
+
 Limit  (cost=0.58..3.69 rows=50 width=17) (actual time=0.080..0.125 rows=50.00 loops=1)
   Buffers: shared hit=41 read=3
   ->  Nested Loop  (cost=0.58..1256.93 rows=20202 width=17) (actual time=0.079..0.121 rows=50.00 loops=1)
