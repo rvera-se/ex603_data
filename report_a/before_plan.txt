@@ -4,7 +4,7 @@ Summary:
 3. Estimated rows vs. actual rows:
 Measurement	                      Estimated	Actual
 Rows from plays scan (per worker)	4,484	3,346.67
-Rows after final aggregation	27	27
+Rows after final aggregation	       27	27
 Rows returned by query (LIMIT 20)	20	20
 
 Output:
