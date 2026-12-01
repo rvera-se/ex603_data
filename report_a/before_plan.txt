@@ -1,0 +1,7 @@
+1. Node type: Bitmap Heap Scan on plays, supported by a Bitmap Index Scan.
+
+2. Index used: idx_plays_played_at.
+
+3. Estimated rows vs. actual rows:
+Estimated - 122,167
+Actual - 122,930
