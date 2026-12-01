@@ -1,0 +1,33 @@
+Summary:
+1. Node type: Index Scan Backward on plays, followed by a Nested Loop join. PostgreSQL also uses Memoize to cache repeated song lookups.
+2. Index used: idx_plays_user_id_played_at on plays, and songs_pkey on songs.
+3. Estimated rows vs. actual rows:
+Measurement	            Estimated	Actual
+Rows from plays scan	        19,901	50
+Rows returned (LIMIT 50)	50	50
+Song lookups per loop	         1	1
+
+4. Execution time: 0.414 ms
+
+Output:
+Limit  (cost=0.58..141.12 rows=50 width=17) (actual time=0.067..0.382 rows=50.00 loops=1)
+  Buffers: shared hit=87 read=6
+  ->  Nested Loop  (cost=0.58..55938.73 rows=19901 width=17) (actual time=0.066..0.377 rows=50.00 loops=1)
+        Buffers: shared hit=87 read=6
+        ->  Index Scan Backward using idx_plays_user_id_played_at on plays p  (cost=0.43..55447.14 rows=19901 width=12) (actual time=0.042..0.238 rows=50.00 loops=1)
+              Index Cond: (user_id = 1)
+              Index Searches: 1
+              Buffers: shared hit=47 read=6
+        ->  Memoize  (cost=0.15..0.17 rows=1 width=13) (actual time=0.002..0.002 rows=1.00 loops=50)
+              Cache Key: p.track_id
+              Cache Mode: logical
+              Hits: 30  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+              Buffers: shared hit=40
+              ->  Index Scan using songs_pkey on songs s  (cost=0.14..0.16 rows=1 width=13) (actual time=0.002..0.002 rows=1.00 loops=20)
+                    Index Cond: (song_id = p.track_id)
+                    Index Searches: 20
+                    Buffers: shared hit=40
+Planning:
+  Buffers: shared hit=6 read=2
+Planning Time: 0.352 ms
+Execution Time: 0.414 ms
